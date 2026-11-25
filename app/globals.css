@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  /* Project theme: update this palette when reusing the starter. */
+  --background: #f6f0e7;
+  --foreground: #29231e;
+  --surface: #fffdfa;
+  --surface-soft: #f2e5d6;
+  --primary: #553b2b;
+  --accent: #8b6549;
+  --muted: #766b62;
+  --muted-soft: #8b7a6c;
+  --border: #7a5236;
+  --shadow: #45301f;
+
+  /* Change this stack to switch the font for the whole project. */
+  --font-project: Tahoma, Arial, sans-serif;
+  --font-mono-project: ui-monospace, monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-project);
+  --font-mono: var(--font-mono-project);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-project);
+}
+
+.countdown-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 15% 18%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 33%),
+    var(--background);
+}
+
+.countdown-page::before,
+.countdown-page::after {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.countdown-page::before {
+  top: -210px;
+  right: -120px;
+}
+
+.countdown-page::after {
+  bottom: -235px;
+  left: -100px;
+  width: 390px;
+  height: 390px;
+}
+
+.countdown-card {
+  z-index: 1;
+  width: min(100%, 760px);
+  padding: clamp(36px, 7vw, 76px) clamp(20px, 7vw, 76px);
+  border: 1px solid color-mix(in srgb, var(--border) 13%, transparent);
+  border-radius: 32px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow: 0 28px 80px color-mix(in srgb, var(--shadow) 9%, transparent);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.coffee-mark {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 24px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 22px;
+  background: var(--surface-soft);
+  font-size: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.countdown-card h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.countdown-description {
+  margin: 16px 0 38px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  direction: rtl;
+}
+
+.time-unit {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 14%, transparent);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.time-value {
+  color: var(--primary);
+  font-size: clamp(30px, 6vw, 46px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.time-label {
+  color: var(--muted-soft);
+  font-size: 14px;
+}
+
+.footer-note {
+  margin: 30px 0 0;
+  color: var(--muted-soft);
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .countdown-card {
+    border-radius: 24px;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .time-unit {
+    min-height: 96px;
+    border-radius: 16px;
+  }
+
+  .time-label {
+    font-size: 12px;
+  }
 }
