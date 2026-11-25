@@ -16,7 +16,7 @@
   --shadow: #45301f;
 
   /* Change this stack to switch the font for the whole project. */
-  --font-project: Tahoma, Arial, sans-serif;
+  --font-project: var(--font-yekan), Tahoma, Arial, sans-serif;
   --font-mono-project: ui-monospace, monospace;
 }
 
