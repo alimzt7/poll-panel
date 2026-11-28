@@ -1,7 +1,5 @@
-"use client";
-
-import Countdown from "./components/countdown";
+import RegistrationForm from "./components/registration-form";
 
 export default function Home() {
-  return <Countdown />;
+  return <RegistrationForm />;
 }

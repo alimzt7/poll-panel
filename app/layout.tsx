@@ -9,13 +9,17 @@ const yekanFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "شمارش معکوس",
-  description: "شمارش معکوس تا شروع ماجرا",
+  title: "ثبت‌نام | کافه‌گرد",
+  description: "برای شروع تجربه‌ی کافه‌گرد، پروفایلت را بساز.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={`${yekanFont.variable} h-full antialiased`}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`${yekanFont.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
