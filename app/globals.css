@@ -565,7 +565,6 @@ body {
 }
 
 .aside-topline,
-.aside-footer,
 .aside-copy,
 .coffee-art {
   position: relative;
@@ -735,47 +734,6 @@ body {
   color: #d0bfb0;
   font-size: 13px;
   line-height: 2;
-}
-
-.aside-footer {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin-top: 30px;
-  color: #cbb8a6;
-  font-size: 11px;
-}
-
-.mini-avatars {
-  display: flex;
-  direction: ltr;
-  padding-left: 4px;
-}
-
-.mini-avatars span {
-  display: grid;
-  width: 27px;
-  height: 27px;
-  margin-left: -5px;
-  place-items: center;
-  border: 2px solid #302017;
-  border-radius: 50%;
-  background: #9d7657;
-  color: white;
-  font-size: 10px;
-}
-
-.mini-avatars span:nth-child(2) {
-  background: #bd936e;
-}
-.mini-avatars span:nth-child(3) {
-  background: #75543d;
-}
-
-.aside-sparkle {
-  margin-right: auto;
-  color: #d2a77d;
-  font-size: 21px;
 }
 
 @keyframes registration-enter {
