@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import Questionnaire from "./questionnaire";
 
 type RegistrationValues = {
   first_name: string;
@@ -33,6 +34,7 @@ export default function RegistrationForm() {
   const [errors, setErrors] = useState<RegistrationErrors>({});
   const [notice, setNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [registeredUserId, setRegisteredUserId] = useState<number | null>(null);
 
   function updateValue(field: keyof RegistrationValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -85,12 +87,20 @@ export default function RegistrationForm() {
         return;
       }
 
-      setNotice(result.message ?? "ثبت‌نام با موفقیت انجام شد.");
+      if (typeof result.id === "number") {
+        setRegisteredUserId(result.id);
+      } else {
+        setNotice(result.message ?? "اطلاعات ثبت شد. برای ادامه دوباره تلاش کن.");
+      }
     } catch {
       setNotice("ارتباط با سرور برقرار نشد. دوباره تلاش کن.");
     } finally {
       setIsSubmitting(false);
     }
+  }
+
+  if (registeredUserId !== null) {
+    return <Questionnaire userId={registeredUserId} />;
   }
 
   return (
