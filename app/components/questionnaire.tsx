@@ -11,6 +11,7 @@ type AnswerOption = {
 };
 
 type Question = {
+  id: number;
   title: string;
   description: string;
   options: AnswerOption[];
@@ -23,6 +24,7 @@ type UserAnswer = {
 
 const questions: Question[] = [
   {
+    id: 1,
     title: "چه سبک کافه‌رستورانی را می‌پسندی؟",
     description: "فضایی را انتخاب کن که بیشتر دوست داری در آن وقت بگذرانی.",
     options: [
@@ -54,6 +56,7 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 2,
     title: "زمانی که میری کافه بیشتر چی سفارش میدی؟",
     description: "انتخابت کمک می‌کند پیشنهادهای منو به سلیقه‌ات نزدیک‌تر شود.",
     options: [
@@ -80,6 +83,7 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 3,
     title: "معمولا چه زمانی را برای رفتن به کافه انتخاب می کنی؟",
     description: "زمانی را انتخاب کن که بیشتر با برنامه‌ات جور است.",
     options: [
@@ -106,6 +110,7 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 4,
     title: "بیشتر دوست داری چطور در کافه وقت بگذرانی؟",
     description: "تجربه‌ای را انتخاب کن که بیشتر مورد پسندت هست.",
     options: [
@@ -132,6 +137,7 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 5,
     title: "در انتخاب یک کافه، چه چیزی بیشتر برایت اهمیت دارد؟",
     description: "مهم‌ترین معیار خودت را مشخص کن.",
     options: [
@@ -158,6 +164,7 @@ const questions: Question[] = [
     ],
   },
   {
+    id: 6,
     title: "چه حال‌وهوایی را برای کافه‌گردی ترجیح می‌دهی؟",
     description: "آخرین انتخاب؛ حسی را انتخاب کن که بیشتر دوست داری.",
     options: [
@@ -188,12 +195,15 @@ const questions: Question[] = [
 export default function Questionnaire({ userId }: { userId: number }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, UserAnswer>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const question = questions[questionIndex];
   const isComplete = questionIndex === questions.length;
   const currentAnswer = answers[questionIndex];
   const selectedAnswer = currentAnswer?.answer;
 
   function selectAnswer(value: string) {
+    setSubmitError("");
     setAnswers((current) => ({
       ...current,
       [questionIndex]: {
@@ -204,6 +214,7 @@ export default function Questionnaire({ userId }: { userId: number }) {
   }
 
   function updateComment(comment: string) {
+    setSubmitError("");
     setAnswers((current) => ({
       ...current,
       [questionIndex]: {
@@ -217,9 +228,46 @@ export default function Questionnaire({ userId }: { userId: number }) {
     setQuestionIndex((current) => Math.max(0, current - 1));
   }
 
-  function goForward() {
-    if (!selectedAnswer) return;
-    setQuestionIndex((current) => current + 1);
+  async function goForward() {
+    if (!selectedAnswer || isSubmitting) return;
+
+    if (questionIndex < questions.length - 1) {
+      setQuestionIndex((current) => current + 1);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch("/api/questionnaire", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          answers: questions.map((item, index) => ({
+            question_id: item.id,
+            answer: answers[index]?.answer ?? "",
+            comment: answers[index]?.comment.trim() ?? "",
+          })),
+        }),
+      });
+
+      const result: { message?: string } = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok) {
+        setSubmitError(result.message ?? "ثبت پاسخ‌ها انجام نشد. دوباره تلاش کن.");
+        return;
+      }
+
+      setQuestionIndex(questions.length);
+    } catch {
+      setSubmitError("ارتباط با سرور برقرار نشد. دوباره تلاش کن.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -242,7 +290,7 @@ export default function Questionnaire({ userId }: { userId: number }) {
             </span>
             <p className="questionnaire-eyebrow">ممنون از همراهی‌ات</p>
             <h1>سلیقه‌ات را شناختیم!</h1>
-            <p>پاسخ‌هایت برای ادامه این تجربه آماده‌اند.</p>
+            <p>پاسخ‌هایت با موفقیت ثبت شدند. ممنون از همراهی‌ات.</p>
           </div>
         ) : (
           <>
@@ -325,6 +373,12 @@ export default function Questionnaire({ userId }: { userId: number }) {
               </span>
             </div>
 
+            {submitError && (
+              <p className="form-notice" role="alert">
+                {submitError}
+              </p>
+            )}
+
             <footer className="questionnaire-controls">
               <button
                 className="questionnaire-back"
@@ -338,11 +392,13 @@ export default function Questionnaire({ userId }: { userId: number }) {
                 className="questionnaire-next"
                 type="button"
                 onClick={goForward}
-                disabled={!selectedAnswer}
+                disabled={!selectedAnswer || isSubmitting}
               >
-                {questionIndex === questions.length - 1
-                  ? "پایان پرسشنامه"
-                  : "سوال بعدی"}
+                {isSubmitting
+                  ? "در حال ذخیره..."
+                  : questionIndex === questions.length - 1
+                    ? "ثبت پاسخ‌ها"
+                    : "سوال بعدی"}
                 <span aria-hidden="true">←</span>
               </button>
             </footer>
