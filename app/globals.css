@@ -1023,6 +1023,55 @@ body {
   color: white;
 }
 
+.question-comment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 21px;
+}
+
+.question-comment-field label {
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.question-comment-field label span,
+.question-comment-hint {
+  color: var(--muted-soft);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.question-comment-field textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--border) 19%, transparent);
+  border-radius: 14px;
+  outline: none;
+  background: color-mix(in srgb, var(--surface) 80%, var(--background));
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.8;
+  resize: vertical;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.question-comment-field textarea::placeholder {
+  color: color-mix(in srgb, var(--muted-soft) 70%, transparent);
+}
+
+.question-comment-field textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
 .questionnaire-controls {
   margin-top: 25px;
 }

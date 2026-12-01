@@ -16,6 +16,11 @@ type Question = {
   options: AnswerOption[];
 };
 
+type UserAnswer = {
+  answer: string;
+  comment: string;
+};
+
 const questions: Question[] = [
   {
     title: "چه سبک کافه‌رستورانی را می‌پسندی؟",
@@ -49,7 +54,7 @@ const questions: Question[] = [
     ],
   },
   {
-    title: "منوی کدام‌یک بیشتر وسوسه‌ات می‌کند؟",
+    title: "زمانی که میری کافه بیشتر چی سفارش میدی؟",
     description: "انتخابت کمک می‌کند پیشنهادهای منو به سلیقه‌ات نزدیک‌تر شود.",
     options: [
       {
@@ -75,7 +80,7 @@ const questions: Question[] = [
     ],
   },
   {
-    title: "معمولاً چه زمانی به کافه‌رستوران می‌روی؟",
+    title: "معمولا چه زمانی را برای رفتن به کافه انتخاب می کنی؟",
     description: "زمانی را انتخاب کن که بیشتر با برنامه‌ات جور است.",
     options: [
       {
@@ -101,8 +106,8 @@ const questions: Question[] = [
     ],
   },
   {
-    title: "بیشتر با چه کسانی به کافه می‌روی؟",
-    description: "تجربه‌ای را انتخاب کن که بیشتر برایت پیش می‌آید.",
+    title: "بیشتر دوست داری چطور در کافه وقت بگذرانی؟",
+    description: "تجربه‌ای را انتخاب کن که بیشتر مورد پسندت هست.",
     options: [
       {
         value: "alone",
@@ -127,7 +132,7 @@ const questions: Question[] = [
     ],
   },
   {
-    title: "در انتخاب یک کافه، چه چیزی برایت مهم‌تر است؟",
+    title: "در انتخاب یک کافه، چه چیزی بیشتر برایت اهمیت دارد؟",
     description: "مهم‌ترین معیار خودت را مشخص کن.",
     options: [
       {
@@ -182,13 +187,30 @@ const questions: Question[] = [
 
 export default function Questionnaire({ userId }: { userId: number }) {
   const [questionIndex, setQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useState<Record<number, UserAnswer>>({});
   const question = questions[questionIndex];
   const isComplete = questionIndex === questions.length;
-  const selectedAnswer = answers[questionIndex];
+  const currentAnswer = answers[questionIndex];
+  const selectedAnswer = currentAnswer?.answer;
 
   function selectAnswer(value: string) {
-    setAnswers((current) => ({ ...current, [questionIndex]: value }));
+    setAnswers((current) => ({
+      ...current,
+      [questionIndex]: {
+        answer: value,
+        comment: current[questionIndex]?.comment ?? "",
+      },
+    }));
+  }
+
+  function updateComment(comment: string) {
+    setAnswers((current) => ({
+      ...current,
+      [questionIndex]: {
+        answer: current[questionIndex]?.answer ?? "",
+        comment,
+      },
+    }));
   }
 
   function goBack() {
@@ -283,6 +305,24 @@ export default function Questionnaire({ userId }: { userId: number }) {
                   </span>
                 </button>
               ))}
+            </div>
+
+            <div className="question-comment-field">
+              <label htmlFor={`question-comment-${questionIndex}`}>
+                نظر شما یا توضیحات بیشتر <span>(اختیاری)</span>
+              </label>
+              <textarea
+                id={`question-comment-${questionIndex}`}
+                name={`question-${questionIndex + 1}-comment`}
+                rows={3}
+                maxLength={1000}
+                placeholder="اگر نکته‌ای درباره انتخابت داری، اینجا بنویس..."
+                value={currentAnswer?.comment ?? ""}
+                onChange={(event) => updateComment(event.target.value)}
+              />
+              <span className="question-comment-hint">
+                نوشتن توضیح الزامی نیست.
+              </span>
             </div>
 
             <footer className="questionnaire-controls">
