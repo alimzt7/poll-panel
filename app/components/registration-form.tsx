@@ -90,7 +90,9 @@ export default function RegistrationForm() {
       if (typeof result.id === "number") {
         setRegisteredUserId(result.id);
       } else {
-        setNotice(result.message ?? "اطلاعات ثبت شد. برای ادامه دوباره تلاش کن.");
+        setNotice(
+          result.message ?? "اطلاعات ثبت شد. برای ادامه دوباره تلاش کن.",
+        );
       }
     } catch {
       setNotice("ارتباط با سرور برقرار نشد. دوباره تلاش کن.");
@@ -127,13 +129,6 @@ export default function RegistrationForm() {
           </Link>
 
           <div className="registration-content">
-            <div className="step-indicator" aria-label="مرحله اول از دو مرحله">
-              <span className="step-dot step-dot-active" />
-              <span className="step-line" />
-              <span className="step-dot" />
-              <span className="step-caption">مرحله ۱ از ۲</span>
-            </div>
-
             <p className="registration-eyebrow">شروع یک تجربه‌ی تازه</p>
             <h1 id="registration-title">اول، با هم آشنا بشیم</h1>
             <p className="registration-description">
