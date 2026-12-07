@@ -1,3 +1,4 @@
+"use client";
 import { useState, useEffect } from "react";
 
 const COUNTDOWN_KEY = "poll-panel-countdown-deadline";

@@ -258,7 +258,9 @@ export default function Questionnaire({ userId }: { userId: number }) {
         .catch(() => ({}));
 
       if (!response.ok) {
-        setSubmitError(result.message ?? "ثبت پاسخ‌ها انجام نشد. دوباره تلاش کن.");
+        setSubmitError(
+          result.message ?? "ثبت پاسخ‌ها انجام نشد. دوباره تلاش کن.",
+        );
         return;
       }
 
@@ -280,7 +282,6 @@ export default function Questionnaire({ userId }: { userId: number }) {
             </span>
             <span>کافه‌گرد</span>
           </Link>
-          <span className="questionnaire-user">پروفایل {userId} ثبت شد</span>
         </header>
 
         {isComplete ? (
@@ -288,9 +289,9 @@ export default function Questionnaire({ userId }: { userId: number }) {
             <span className="complete-mark" aria-hidden="true">
               ✓
             </span>
-            <p className="questionnaire-eyebrow">ممنون از همراهی‌ات</p>
+            <p className="questionnaire-eyebrow">ممنون از همراهیت</p>
             <h1>سلیقه‌ات را شناختیم!</h1>
-            <p>پاسخ‌هایت با موفقیت ثبت شدند. ممنون از همراهی‌ات.</p>
+            <p>پاسخ‌هایت با موفقیت ثبت شدند. ممنون از همراهیت.</p>
           </div>
         ) : (
           <>

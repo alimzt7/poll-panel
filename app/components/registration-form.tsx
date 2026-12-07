@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import LoginForm from "./login-form";
 import Questionnaire from "./questionnaire";
 
 type RegistrationValues = {
@@ -29,7 +30,14 @@ function normalizePhone(value: string) {
     .slice(0, 11);
 }
 
-export default function RegistrationForm() {
+type RegistrationFormProps = {
+  initialMode?: "register" | "login";
+};
+
+export default function RegistrationForm({
+  initialMode = "register",
+}: RegistrationFormProps) {
+  const [isLogin, setIsLogin] = useState(initialMode === "login");
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<RegistrationErrors>({});
   const [notice, setNotice] = useState("");
@@ -119,7 +127,7 @@ export default function RegistrationForm() {
       <div className="registration-layout">
         <section
           className="registration-panel"
-          aria-labelledby="registration-title"
+          aria-labelledby={isLogin ? "login-title" : "registration-title"}
         >
           <Link className="brand" href="/" aria-label="صفحه اصلی">
             <span className="brand-icon" aria-hidden="true">
@@ -128,7 +136,11 @@ export default function RegistrationForm() {
             <span>کافه‌گرد</span>
           </Link>
 
-          <div className="registration-content">
+          <div className="auth-view-stack">
+            <div
+              className={`registration-content auth-view ${isLogin ? "auth-view-before" : "auth-view-active"}`}
+              aria-hidden={isLogin}
+            >
             <p className="registration-eyebrow">شروع یک تجربه‌ی تازه</p>
             <h1 id="registration-title">اول، با هم آشنا بشیم</h1>
             <p className="registration-description">
@@ -252,7 +264,22 @@ export default function RegistrationForm() {
                 با ادامه، اطلاعاتت برای ساخت پروفایل در اختیار پروژه قرار
                 می‌گیرد.
               </p>
+              <p className="login-register-link">
+                قبلاً حساب ساختی؟{" "}
+                <button
+                  className="auth-text-button"
+                  type="button"
+                  onClick={() => setIsLogin(true)}
+                >
+                  ورود به حساب
+                </button>
+              </p>
             </form>
+            </div>
+            <LoginForm
+              isActive={isLogin}
+              onSwitchToRegister={() => setIsLogin(false)}
+            />
           </div>
         </section>
 
@@ -277,13 +304,26 @@ export default function RegistrationForm() {
             <span className="coffee-bean bean-two" />
           </div>
 
-          <div className="aside-copy">
-            <p className="aside-kicker">یک فنجان نزدیک‌تر</p>
-            <h2>کافه‌ی ایده‌آلت را با سلیقه‌ی خودت بساز.</h2>
-            <p>
-              چند پرسش کوتاه جواب بده تا بهتر بشناسیمت و تجربه‌ای مطابق
-              حال‌وهوایت بسازیم.
-            </p>
+          <div
+            className="aside-copy auth-aside-copy"
+            key={isLogin ? "login-copy" : "register-copy"}
+          >
+            {isLogin ? (
+              <>
+                <p className="aside-kicker">دوباره خوش آمدی</p>
+                <h2>ادامه‌ی تجربه‌ی کافه‌گرد منتظر توست.</h2>
+                <p>وارد حساب شو و انتخاب‌ها و پاسخ‌هایت را ادامه بده.</p>
+              </>
+            ) : (
+              <>
+                <p className="aside-kicker">یک فنجان نزدیک‌تر</p>
+                <h2>کافه‌ی ایده‌آلت را با سلیقه‌ی خودت بساز.</h2>
+                <p>
+                  چند پرسش کوتاه جواب بده تا بهتر بشناسیمت و تجربه‌ای مطابق
+                  حال‌وهوایت بسازیم.
+                </p>
+              </>
+            )}
           </div>
         </aside>
       </div>

@@ -846,8 +846,16 @@ body {
   place-items: center;
   padding: clamp(16px, 4vw, 48px);
   background:
-    radial-gradient(ellipse at 8% 12%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 30%),
-    radial-gradient(ellipse at 93% 88%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 32%),
+    radial-gradient(
+      ellipse at 8% 12%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 93% 88%,
+      color-mix(in srgb, var(--primary) 10%, transparent),
+      transparent 32%
+    ),
     var(--background);
 }
 
@@ -940,6 +948,7 @@ body {
 .answer-option {
   position: relative;
   display: flex;
+  justify-content: space-between;
   min-height: 92px;
   align-items: center;
   gap: 13px;
@@ -951,7 +960,11 @@ body {
   cursor: pointer;
   font: inherit;
   text-align: right;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .answer-option:hover {
@@ -1085,7 +1098,10 @@ body {
   font: inherit;
   font-size: 13px;
   font-weight: 700;
-  transition: opacity 180ms ease, transform 180ms ease, background-color 180ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease;
 }
 
 .questionnaire-back {
@@ -1169,5 +1185,181 @@ body {
 
   .answer-option-description {
     font-size: 10px;
+  }
+}
+
+.login-content {
+  padding-block: 54px 24px;
+}
+
+.auth-view-stack {
+  display: grid;
+  width: 100%;
+  margin: auto 0;
+}
+
+.auth-view {
+  grid-area: 1 / 1;
+  transition:
+    opacity 360ms ease,
+    transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    visibility 0s linear 420ms;
+}
+
+.auth-view-active {
+  z-index: 1;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.auth-view-before,
+.auth-view-after {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.auth-view-before {
+  transform: translateX(-32px);
+}
+
+.auth-view-after {
+  transform: translateX(32px);
+}
+
+.auth-aside-copy {
+  animation: auth-copy-enter 360ms ease both;
+}
+
+@keyframes auth-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-form {
+  gap: 19px;
+}
+
+.login-password-wrap {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 20%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 80%, var(--background));
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.login-password-wrap:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.login-password-wrap input {
+  min-width: 0;
+  height: 48px;
+  flex: 1;
+  padding: 0 4px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+}
+
+.login-password-wrap input:focus {
+  box-shadow: none;
+}
+
+.password-visibility {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.password-visibility:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--primary);
+  transform: scale(1.05);
+}
+
+.password-eye-icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.password-eye-slash {
+  stroke-width: 2;
+}
+
+.password-visibility:focus-visible,
+.auth-text-button:focus-visible {
+  border-radius: 5px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.login-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.68;
+}
+
+.login-coming-soon {
+  margin: -11px 0 0;
+  color: var(--muted-soft);
+  font-size: 11px;
+  text-align: center;
+}
+
+.login-register-link {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .login-content {
+    padding-block: 48px 25px;
   }
 }
