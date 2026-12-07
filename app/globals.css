@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Project theme: update this palette when reusing the starter. */
-  --background: #f6f0e7;
-  --foreground: #29231e;
-  --surface: #fffdfa;
-  --surface-soft: #f2e5d6;
-  --primary: #553b2b;
-  --accent: #8b6549;
-  --muted: #766b62;
-  --muted-soft: #8b7a6c;
-  --border: #7a5236;
-  --shadow: #45301f;
+  --background: #1a1512;
+  --foreground: #f1e6d6;
+  --surface: #2a211b;
+  --surface-soft: #382a20;
+  --primary: #d2b48c;
+  --accent: #c89b6d;
+  --muted: #b7a997;
+  --muted-soft: #9d8d7d;
+  --border: #80664f;
+  --shadow: #090705;
 
   /* Change this stack to switch the font for the whole project. */
   --font-project: var(--font-yekan), Tahoma, Arial, sans-serif;
@@ -468,7 +468,7 @@ body {
   border: 0;
   border-radius: 15px;
   background: var(--primary);
-  color: #fffaf3;
+  color: #211811;
   cursor: pointer;
   font: inherit;
   font-size: 14px;
@@ -499,7 +499,7 @@ body {
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 24%);
+  border: 1px solid rgb(33 24 17 / 24%);
   border-radius: 10px;
   font-size: 18px;
   transition: transform 180ms ease;
@@ -514,8 +514,8 @@ body {
   padding: 11px 13px;
   border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--surface-soft) 56%, white);
-  color: var(--primary);
+  background: var(--surface-soft);
+  color: var(--foreground);
   font-size: 12px;
   line-height: 1.8;
 }
@@ -841,8 +841,11 @@ body {
 }
 
 .questionnaire-page {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-height: 100svh;
+  overflow: hidden;
   place-items: center;
   padding: clamp(16px, 4vw, 48px);
   background:
@@ -859,14 +862,30 @@ body {
     var(--background);
 }
 
+.questionnaire-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560' fill='none'%3E%3Cg stroke='%23c89b6d' stroke-opacity='.2' stroke-width='1'%3E%3Cpath d='M-70 118C20 52 90 58 136 110s61 103 124 99 80-77 140-82 100 44 176 9'/%3E%3Cpath d='M-68 135C18 74 86 76 127 124s62 99 127 96 84-73 143-76 101 44 178 11'/%3E%3Cpath d='M-66 153C16 96 82 94 118 139s63 95 130 93 88-69 147-70 102 43 180 13'/%3E%3Cpath d='M-63 171C13 118 77 113 109 154s65 91 133 90 92-65 151-64 103 42 182 15'/%3E%3Cpath d='M-60 190C10 140 71 132 100 170s66 87 136 87 96-60 155-58 104 41 184 17'/%3E%3Cpath d='M630 382C542 448 472 442 426 390s-61-103-124-99-80 77-140 82-100-44-176-9'/%3E%3Cpath d='M628 365C542 426 474 424 433 376s-62-99-127-96-84 73-143 76-101-44-178-11'/%3E%3Cpath d='M626 347C544 404 478 406 442 361s-63-95-130-93-88 69-147 70-102-43-180-13'/%3E%3Cpath d='M623 329C547 382 483 387 451 346s-65-91-133-90-92 65-151 64-103-42-182-15'/%3E%3Cpath d='M620 310C550 360 489 368 460 330s-66-87-136-87-96 60-155 58-104-41-184-17'/%3E%3C/g%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  content: "";
+  opacity: 0.42;
+  pointer-events: none;
+}
+
 .questionnaire-card {
+  position: relative;
+  z-index: 1;
   width: min(100%, 900px);
   min-height: 650px;
   padding: clamp(22px, 5vw, 48px);
   border: 1px solid color-mix(in srgb, var(--border) 13%, transparent);
   border-radius: 30px;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
   box-shadow: 0 32px 100px color-mix(in srgb, var(--shadow) 13%, transparent);
+  backdrop-filter: blur(2px);
   animation: registration-enter 500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
@@ -880,7 +899,7 @@ body {
 }
 
 .questionnaire-header {
-  padding-bottom: 24px;
+  padding-bottom: 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
 }
 
@@ -891,7 +910,7 @@ body {
 }
 
 .questionnaire-progress-row {
-  margin-top: 27px;
+  margin-top: 20px;
   font-weight: 700;
 }
 
@@ -974,7 +993,7 @@ body {
 
 .answer-option-selected {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--surface-soft) 62%, white);
+  background: var(--surface-soft);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 11%, transparent);
 }
 
@@ -1033,7 +1052,7 @@ body {
 .answer-option-selected .answer-option-check {
   border-color: var(--primary);
   background: var(--primary);
-  color: white;
+  color: #211811;
 }
 
 .question-comment-field {
@@ -1116,7 +1135,7 @@ body {
   gap: 12px;
   border: 0;
   background: var(--primary);
-  color: #fffaf3;
+  color: #211811;
 }
 
 .questionnaire-back:hover:not(:disabled),
@@ -1258,7 +1277,10 @@ body {
   border: 1px solid color-mix(in srgb, var(--border) 20%, transparent);
   border-radius: 14px;
   background: color-mix(in srgb, var(--surface) 80%, var(--background));
-  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
 }
 
 .login-password-wrap:focus-within {
@@ -1296,7 +1318,10 @@ body {
   background: transparent;
   color: var(--accent);
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .password-visibility:hover {

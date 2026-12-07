@@ -369,9 +369,6 @@ export default function Questionnaire({ userId }: { userId: number }) {
                 value={currentAnswer?.comment ?? ""}
                 onChange={(event) => updateComment(event.target.value)}
               />
-              <span className="question-comment-hint">
-                نوشتن توضیح الزامی نیست.
-              </span>
             </div>
 
             {submitError && (
