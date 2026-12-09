@@ -10,14 +10,22 @@ function requiredEnv(name: string) {
   return value;
 }
 
-const pool = mysql.createPool({
-  host: requiredEnv("DB_HOST"),
-  port: Number(process.env.DB_PORT ?? 3306),
-  user: requiredEnv("DB_USER"),
-  password: requiredEnv("DB_PASSWORD"),
-  database: requiredEnv("DB_NAME"),
-  waitForConnections: true,
-  connectionLimit: 10,
-});
+type DatabasePool = ReturnType<typeof mysql.createPool>;
 
-export default pool;
+let pool: DatabasePool | undefined;
+
+export function getDbPool() {
+  if (!pool) {
+    pool = mysql.createPool({
+      host: requiredEnv("DB_HOST"),
+      port: Number(process.env.DB_PORT ?? 3306),
+      user: requiredEnv("DB_USER"),
+      password: requiredEnv("DB_PASSWORD"),
+      database: requiredEnv("DB_NAME"),
+      waitForConnections: true,
+      connectionLimit: 10,
+    });
+  }
+
+  return pool;
+}

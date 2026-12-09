@@ -1,5 +1,5 @@
 import type { ResultSetHeader } from "mysql2";
-import pool from "../../../lib/db";
+import { getDbPool } from "../../../lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const [result] = await pool.execute<ResultSetHeader>(
+    const [result] = await getDbPool().execute<ResultSetHeader>(
       "INSERT INTO users (first_name, last_name, phone) VALUES (?, ?, ?)",
       [first_name, last_name, phone],
     );

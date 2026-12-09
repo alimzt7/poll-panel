@@ -1,5 +1,5 @@
 import type { RowDataPacket } from "mysql2";
-import pool from "../../../lib/db";
+import { getDbPool } from "../../../lib/db";
 import { sessionCookie } from "../../../lib/session";
 
 type UserRow = RowDataPacket & { id: number };
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const [users] = await pool.execute<UserRow[]>(
+    const [users] = await getDbPool().execute<UserRow[]>(
       "SELECT id FROM users WHERE phone = ? AND password = ? LIMIT 1",
       [phone, password],
     );

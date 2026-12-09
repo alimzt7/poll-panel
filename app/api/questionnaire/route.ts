@@ -1,5 +1,5 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
-import pool from "../../../lib/db";
+import { getDbPool } from "../../../lib/db";
 
 type SubmittedAnswer = {
   question_id: number;
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
   let connection;
 
   try {
-    connection = await pool.getConnection();
+    connection = await getDbPool().getConnection();
     await connection.beginTransaction();
 
     const [users] = await connection.execute<RowDataPacket[]>(
