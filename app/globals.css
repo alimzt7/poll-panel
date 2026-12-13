@@ -276,39 +276,6 @@ body {
   padding-block: 38px 12px;
 }
 
-.step-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 30px;
-}
-
-.step-dot {
-  width: 9px;
-  height: 9px;
-  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
-  border-radius: 50%;
-  background: var(--surface);
-}
-
-.step-dot-active {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-.step-line {
-  width: 25px;
-  height: 1px;
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-.step-caption {
-  margin-right: 4px;
-  color: var(--muted-soft);
-  font-size: 12px;
-}
-
 .registration-eyebrow,
 .aside-kicker {
   margin: 0 0 10px;
@@ -903,7 +870,6 @@ body {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
 }
 
-.questionnaire-user,
 .questionnaire-progress-row {
   color: var(--muted-soft);
   font-size: 12px;
@@ -1068,8 +1034,7 @@ body {
   font-weight: 700;
 }
 
-.question-comment-field label span,
-.question-comment-hint {
+.question-comment-field label span {
   color: var(--muted-soft);
   font-size: 11px;
   font-weight: 400;
@@ -1354,13 +1319,6 @@ body {
 .login-submit:disabled {
   cursor: not-allowed;
   opacity: 0.68;
-}
-
-.login-coming-soon {
-  margin: -11px 0 0;
-  color: var(--muted-soft);
-  font-size: 11px;
-  text-align: center;
 }
 
 .login-register-link {

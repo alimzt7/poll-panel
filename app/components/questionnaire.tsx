@@ -29,26 +29,26 @@ const questions: Question[] = [
     description: "فضایی را انتخاب کن که بیشتر دوست داری در آن وقت بگذرانی.",
     options: [
       {
-        value: "modern",
+        value: "مدرن و مینیمال",
         title: "مدرن و مینیمال",
         description: "فضای روشن، ساده و امروزی با طراحی خلوت.",
         image: "/images/cafe-modern.webp",
       },
       {
-        value: "industrial",
+        value: "صنعتی و شهری",
         title: "صنعتی و شهری",
         description: "آجر و فلز، نور گرم و حال‌وهوای پرانرژی.",
         image: "/images/cafe-industrial.webp",
       },
       {
-        value: "traditional",
+        value: "سنتی و ایرانی",
         title: "سنتی و ایرانی",
         description:
           "حیاط خانه‌ای قدیمی با حوض فیروزه‌ای و حال‌وهوای اصیل اصفهان.",
         image: "/images/cafe-traditional.webp",
       },
       {
-        value: "open-air",
+        value: "فضای باز",
         title: "فضای باز",
         description: "نشستن در حیاط روباز، زیر آسمان و کنار هوای آزاد.",
         image: "/images/cafe-garden.webp",
@@ -61,22 +61,22 @@ const questions: Question[] = [
     description: "انتخابت کمک می‌کند پیشنهادهای منو به سلیقه‌ات نزدیک‌تر شود.",
     options: [
       {
-        value: "coffee-dessert",
+        value: "قهوه و دسر",
         title: "قهوه و دسر",
         description: "قهوه‌های تخصصی، کیک و شیرینی تازه.",
       },
       {
-        value: "brunch",
+        value: "صبحانه و برانچ",
         title: "صبحانه و برانچ",
         description: "صبحانه‌های متنوع و بشقاب‌های سبک.",
       },
       {
-        value: "iranian",
+        value: "غذای ایرانی",
         title: "غذای ایرانی",
         description: "خوراک‌های ایرانی با عطر و طعم خانگی.",
       },
       {
-        value: "international",
+        value: "غذای بین‌المللی",
         title: "غذای بین‌المللی",
         description: "پاستا، برگر و انتخاب‌های متنوع جهانی.",
       },
@@ -88,22 +88,22 @@ const questions: Question[] = [
     description: "زمانی را انتخاب کن که بیشتر با برنامه‌ات جور است.",
     options: [
       {
-        value: "morning",
+        value: "صبح",
         title: "صبح",
         description: "برای شروع آرام روز و صبحانه.",
       },
       {
-        value: "noon",
+        value: "ظهر",
         title: "ظهر",
         description: "برای ناهار یا یک قرار کوتاه.",
       },
       {
-        value: "evening",
+        value: "عصر و شب",
         title: "عصر و شب",
         description: "برای گپ‌وگفت و شام دوستانه.",
       },
       {
-        value: "late",
+        value: "فرقی نمی‌کند",
         title: "فرقی نمی‌کند",
         description: "هر وقت حال‌وهوای کافه داشته باشم.",
       },
@@ -115,22 +115,22 @@ const questions: Question[] = [
     description: "تجربه‌ای را انتخاب کن که بیشتر مورد پسندت هست.",
     options: [
       {
-        value: "alone",
+        value: "تنهایی",
         title: "تنهایی",
         description: "کمی خلوت، مطالعه یا کار شخصی.",
       },
       {
-        value: "partner",
+        value: "دو نفره",
         title: "دو نفره",
         description: "یک قرار صمیمی و آرام.",
       },
       {
-        value: "friends",
+        value: "دوستان",
         title: "دوستان",
         description: "دورهمی و گفت‌وگوهای طولانی.",
       },
       {
-        value: "family",
+        value: "خانواده",
         title: "خانواده",
         description: "فضایی راحت برای همه اعضای خانواده.",
       },
@@ -142,22 +142,22 @@ const questions: Question[] = [
     description: "مهم‌ترین معیار خودت را مشخص کن.",
     options: [
       {
-        value: "taste",
+        value: "کیفیت و طعم",
         title: "کیفیت و طعم",
         description: "مواد خوب و مزه‌ای که به یاد بماند.",
       },
       {
-        value: "design",
+        value: "فضا و طراحی",
         title: "فضا و طراحی",
         description: "محیط زیبا و دلنشین برای ماندن.",
       },
       {
-        value: "service",
+        value: "برخورد و سرویس",
         title: "برخورد و سرویس",
         description: "میزبانی خوب و رسیدگی سریع.",
       },
       {
-        value: "value",
+        value: "قیمت مناسب",
         title: "قیمت مناسب",
         description: "کیفیت خوب در برابر هزینه‌ای منطقی.",
       },
@@ -169,22 +169,22 @@ const questions: Question[] = [
     description: "آخرین انتخاب؛ حسی را انتخاب کن که بیشتر دوست داری.",
     options: [
       {
-        value: "quiet",
+        value: "آرام و دنج",
         title: "آرام و دنج",
         description: "موسیقی ملایم و فرصتی برای تمرکز.",
       },
       {
-        value: "lively",
+        value: "زنده و پرجنب‌وجوش",
         title: "زنده و پرجنب‌وجوش",
         description: "انرژی جمع و گفت‌وگوی پرشور.",
       },
       {
-        value: "romantic",
+        value: "صمیمی و رمانتیک",
         title: "صمیمی و رمانتیک",
         description: "نور گرم و فضایی دلنشین.",
       },
       {
-        value: "open",
+        value: "باز و پرنور",
         title: "باز و پرنور",
         description: "پنجره‌های بزرگ و ارتباط با بیرون.",
       },
